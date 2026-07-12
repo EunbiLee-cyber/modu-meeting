@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모두의 회의 — 일정 조율 데모</title>
+<style>
+:root{
+  --blue-50:#E8F3FF; --blue-500:#3182F6; --blue-600:#2272EB;
+  --grey-50:#F9FAFB; --grey-100:#F2F4F6; --grey-200:#E5E8EB; --grey-300:#D1D6DB;
+  --grey-400:#B0B8C1; --grey-500:#8B95A1; --grey-600:#6B7684; --grey-700:#4E5968;
+  --grey-800:#333D4B; --grey-900:#191F28;
+  --red-500:#F04452; --green-500:#03B26C; --white:#FFFFFF;
+  --amber-bg:#FFF7E1; --amber-border:#F2DFAD; --amber-text:#8D6708; --amber-cell:#FFF3D6; --amber-cell-text:#A16207;
+  --green-cell:#E9F9F1;
+  --radius-sm:8px; --radius-md:12px; --radius-lg:16px; --radius-xl:20px;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--grey-50)}
+body{
+  font-family:"Toss Product Sans","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Noto Sans KR",sans-serif;
+  color:var(--grey-700);font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+#frame{max-width:560px;margin:0 auto;min-height:100vh;background:var(--white);
+  padding:0 20px 120px;position:relative}
+h1,h2,h3{color:var(--grey-900);letter-spacing:-0.02em}
+h2{font-size:26px;line-height:1.4;font-weight:700}
+h3{font-size:19px;line-height:1.45;font-weight:700}
+.caption{font-size:13px;line-height:1.5;color:var(--grey-500)}
+.ico-deadline{display:inline-block;width:16px;height:16px;margin-right:4px;vertical-align:-3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none'%3E%3Cpath fill='url(%23SVGCwC36boV)' d='M20.097 9.407a4 4 0 1 0-5.504-5.504a8.52 8.52 0 0 1 5.504 5.504'/%3E%3Cpath fill='url(%23SVGj3NXre0I)' d='M20.097 9.407a4 4 0 1 0-5.504-5.504a8.52 8.52 0 0 1 5.504 5.504'/%3E%3Cpath fill='url(%23SVGmx0z0bHE)' d='M9.407 3.903a8.52 8.52 0 0 0-5.504 5.504a4 4 0 1 1 5.504-5.504'/%3E%3Cpath fill='url(%23SVGPXB3JqJf)' d='M9.407 3.903a8.52 8.52 0 0 0-5.504 5.504a4 4 0 1 1 5.504-5.504'/%3E%3Cpath fill='url(%23SVGEeCOUdaG)' d='m4.28 20.78l2.75-2.75l-1.06-1.06l-2.75 2.75a.75.75 0 0 0 1.06 1.06'/%3E%3Cpath fill='url(%23SVGEeCOUdaG)' d='m20.78 19.72l-2.75-2.75l-1.06 1.06l2.75 2.75a.75.75 0 1 0 1.06-1.06'/%3E%3Cpath fill='url(%23SVG5Zjjyesv)' d='M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0'/%3E%3Cpath fill='url(%23SVGiRo3sc4i)' d='M19.5 12a7.5 7.5 0 1 1-15 0a7.5 7.5 0 0 1 15 0'/%3E%3Cpath fill='url(%23SVGTENNTcpH)' fill-rule='evenodd' d='M11.25 7a.75.75 0 0 1 .75.75V12h2.75a.75.75 0 0 1 0 1.5h-3.5a.75.75 0 0 1-.75-.75v-5a.75.75 0 0 1 .75-.75' clip-rule='evenodd'/%3E%3Cdefs%3E%3ClinearGradient id='SVGCwC36boV' x1='22.21' x2='15.208' y1='9.37' y2='3.641' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23ff6f47'/%3E%3Cstop offset='1' stop-color='%23ffcd0f'/%3E%3C/linearGradient%3E%3ClinearGradient id='SVGmx0z0bHE' x1='10.383' x2='3.381' y1='9.37' y2='3.641' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23ff6f47'/%3E%3Cstop offset='1' stop-color='%23ffcd0f'/%3E%3C/linearGradient%3E%3ClinearGradient id='SVGEeCOUdaG' x1='3' x2='3.847' y1='15.239' y2='22.319' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23cad2d9'/%3E%3Cstop offset='1' stop-color='%2370777d'/%3E%3C/linearGradient%3E%3ClinearGradient id='SVG5Zjjyesv' x1='6' x2='15' y1='2' y2='22' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%231ec8b0'/%3E%3Cstop offset='1' stop-color='%232764e7'/%3E%3C/linearGradient%3E%3ClinearGradient id='SVGiRo3sc4i' x1='6.783' x2='16.565' y1='2.87' y2='23.739' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23fdfdfd'/%3E%3Cstop offset='1' stop-color='%23dedeff'/%3E%3C/linearGradient%3E%3ClinearGradient id='SVGTENNTcpH' x1='12.6' x2='15.429' y1='7.133' y2='11.849' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%231ec8b0'/%3E%3Cstop offset='1' stop-color='%232764e7'/%3E%3C/linearGradient%3E%3CradialGradient id='SVGj3NXre0I' cx='0' cy='0' r='1' gradientTransform='rotate(-45 20.302 -9.41)scale(11.0309)' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='.644' stop-color='%23ff6f47'/%3E%3Cstop offset='.942' stop-color='%23ff6f47' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='SVGPXB3JqJf' cx='0' cy='0' r='1' gradientTransform='rotate(225 8.702 3.19)scale(11.0309)' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='.659' stop-color='%23ff6f47'/%3E%3Cstop offset='.949' stop-color='%23ff6f47' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.sub{color:var(--grey-600);font-size:14px}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* 데모 전용 앰버 배너 */
+#roleBanner{position:sticky;top:0;z-index:50;background:var(--amber-bg);
+  border-bottom:1px solid var(--amber-border);color:var(--amber-text);
+  font-size:13px;font-weight:600;padding:10px 20px;display:flex;gap:8px;align-items:center;
+  margin:0 -20px 0}
+#roleBanner .tag{background:var(--amber-text);color:#fff;font-size:11px;font-weight:700;
+  border-radius:6px;padding:1px 7px;flex:none}
+
+/* 하단 데모 컨트롤 바 */
+#ctrlbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--grey-200);
+  padding:10px 20px;display:flex;align-items:center;gap:8px;z-index:60}
+#ctrlbar button{font-size:13px;font-weight:600;border:none;border-radius:10px;
+  padding:8px 14px;cursor:pointer;background:var(--grey-100);color:var(--grey-800);transition:background .2s var(--ease)}
+#ctrlbar button:hover{background:var(--grey-200)}
+#ctrlbar button:disabled{opacity:.35;cursor:default;pointer-events:none}
+#ctrlbar button.ghost{background:transparent;color:var(--grey-500);padding:8px 8px;margin-right:auto;
+  display:inline-flex;align-items:center;gap:4px}
+#ctrlbar button.ghost svg{width:1em;height:1em}
+
+section.page{padding:32px 0 24px}
+.pagehead{margin-bottom:24px}
+.pagehead .step{color:var(--blue-500);font-weight:700;font-size:13px;margin-bottom:6px}
+.pagehead p{margin-top:8px;color:var(--grey-600)}
+
+.card{background:var(--white);border:1px solid var(--grey-200);border-radius:var(--radius-lg);
+  padding:20px;margin-bottom:16px}
+.card.flat{background:var(--grey-50);border:none}
+.card h4{font-size:15px;font-weight:600;color:var(--grey-900);margin-bottom:12px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:none;border-radius:var(--radius-md);font-weight:600;font-size:15px;
+  padding:14px 24px;cursor:pointer;transition:background .2s var(--ease),transform .2s var(--ease);
+  font-family:inherit}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--blue-500);color:#fff}
+.btn-primary:hover{background:var(--blue-600)}
+.btn-primary:disabled{background:var(--grey-200);color:var(--grey-400);cursor:not-allowed}
+.btn-secondary{background:var(--grey-100);color:var(--grey-800)}
+.btn-secondary:hover{background:var(--grey-200)}
+.btn-secondary:disabled{background:var(--grey-50);color:var(--grey-300);cursor:not-allowed}
+.btn-ghost-blue{background:var(--blue-50);color:var(--blue-500)}
+.btn-full{width:100%}
+.btn-sm{padding:9px 14px;font-size:13px;border-radius:10px}
+.cta-row{display:flex;gap:10px;margin-top:20px}
+.cta-row .btn{flex:1}
+
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--grey-100);
+  border:none;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;
+  color:var(--grey-700);cursor:pointer;font-family:inherit;transition:background .2s}
+.chip:hover{background:var(--grey-200)}
+.chip.on{background:var(--blue-50);color:var(--blue-500)}
+.chip.on-busy{background:#FDE8EA;color:var(--red-500)}
+.chip.on-avoid{background:var(--amber-cell);color:var(--amber-cell-text)}
+.chip .ico{font-size:14px}
+.chip .ico-work{width:21px;height:21px;margin:-2px 0;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='none'%3E%3Cpath fill='url(%23SVGencZ8bvs)' d='M5.5 2A1.5 1.5 0 0 0 4 3.5v10a.5.5 0 0 0 .5.5h8a.5.5 0 0 0 .5-.5v-5A1.5 1.5 0 0 0 11.5 7H11V3.5A1.5 1.5 0 0 0 9.5 2z'/%3E%3Cpath fill='url(%23SVGD29XQcxT)' d='M8.5 14L8 12.5l.5-1.5h2a.5.5 0 0 1 .5.5V14z'/%3E%3Cpath fill='url(%23SVGlKwyVb6a)' d='M6 14v-2.5a.5.5 0 0 1 .5-.5h2v3z'/%3E%3Cpath fill='url(%23SVGAFtbvcSK)' d='M11 9.5a.5.5 0 1 1-1 0a.5.5 0 0 1 1 0'/%3E%3Cpath fill='url(%23SVGAFtbvcSK)' d='M9 9.5a.5.5 0 1 1-1 0a.5.5 0 0 1 1 0'/%3E%3Cpath fill='url(%23SVGAFtbvcSK)' d='M7 9.5a.5.5 0 1 1-1 0a.5.5 0 0 1 1 0'/%3E%3Cpath fill='url(%23SVGAFtbvcSK)' d='M9 7a.5.5 0 1 1-1 0a.5.5 0 0 1 1 0'/%3E%3Cpath fill='url(%23SVGAFtbvcSK)' d='M7 7a.5.5 0 1 1-1 0a.5.5 0 0 1 1 0'/%3E%3Cpath fill='url(%23SVGAFtbvcSK)' d='M9 4.5a.5.5 0 1 1-1 0a.5.5 0 0 1 1 0'/%3E%3Cpath fill='url(%23SVGAFtbvcSK)' d='M7 4.5a.5.5 0 1 1-1 0a.5.5 0 0 1 1 0'/%3E%3Cdefs%3E%3ClinearGradient id='SVGencZ8bvs' x1='4' x2='15.443' y1='2.375' y2='13.362' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%2329c3ff'/%3E%3Cstop offset='1' stop-color='%232764e7'/%3E%3C/linearGradient%3E%3ClinearGradient id='SVGD29XQcxT' x1='8.107' x2='10.178' y1='11.563' y2='13.713' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%230067bf'/%3E%3Cstop offset='1' stop-color='%23003580'/%3E%3C/linearGradient%3E%3ClinearGradient id='SVGlKwyVb6a' x1='6.089' x2='8.14' y1='11.563' y2='13.338' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%230067bf'/%3E%3Cstop offset='1' stop-color='%23003580'/%3E%3C/linearGradient%3E%3ClinearGradient id='SVGAFtbvcSK' x1='7.5' x2='10.05' y1='3.333' y2='10.983' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23fdfdfd'/%3E%3Cstop offset='1' stop-color='%23b3e0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.chip .ico-lunch{width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='none'%3E%3Cpath fill='url(%23SVGjZsZrbsg)' d='M13.5 1A4.5 4.5 0 0 0 9 5.5V7a1 1 0 0 0 1 1h.944l-.02.191c-.046.452-.109 1.062-.172 1.7c-.123 1.255-.252 2.663-.252 3.109a2 2 0 1 0 4 0c0-.446-.129-1.854-.252-3.11a304 304 0 0 0-.23-2.24L14 7.473V1.5a.5.5 0 0 0-.5-.5'/%3E%3Cpath fill='url(%23SVGWHu4Ndaz)' d='M6.723 1.054a.5.5 0 0 1 .265.335C7.006 1.468 7.5 3.582 7.5 5c0 .95-.442 1.797-1.13 2.346c-.25.2-.37.418-.37.6v.486q0 .035.004.066c.034.248.157 1.169.272 2.124c.113.937.224 1.959.224 2.378a2 2 0 1 1-4 0c0-.42.111-1.44.224-2.378c.115-.955.238-1.876.272-2.124L3 8.432v-.486c0-.182-.12-.4-.37-.6A3 3 0 0 1 1.5 5c0-1.413.49-3.516.512-3.61A.505.505 0 0 1 2.505 1c.28 0 .507.227.507.507v2.998A.495.495 0 1 0 4 4.5v-3a.5.5 0 0 1 1 0v3.026a.495.495 0 0 0 .99-.021v-3c0-.279.226-.505.506-.505c.022 0 .12 0 .227.054'/%3E%3Cdefs%3E%3ClinearGradient id='SVGjZsZrbsg' x1='8.154' x2='21.198' y1='1.875' y2='6.749' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%236ce0ff'/%3E%3Cstop offset='1' stop-color='%230067bf'/%3E%3C/linearGradient%3E%3ClinearGradient id='SVGWHu4Ndaz' x1='.577' x2='14.483' y1='1.875' y2='7.543' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%236ce0ff'/%3E%3Cstop offset='1' stop-color='%230067bf'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.chip .pencil{width:12px;height:12px;opacity:.5;flex:none}
+
+.input,textarea.input{width:100%;background:var(--grey-100);border:none;border-radius:var(--radius-md);
+  padding:14px 16px;font-size:15px;font-family:inherit;color:var(--grey-800);resize:none;line-height:1.6}
+.input::placeholder{color:var(--grey-400)}
+.input:focus{outline:2px solid var(--blue-500);background:#fff}
+
+select.sel{background:var(--grey-100);border:none;border-radius:10px;padding:8px 10px;
+  font-family:inherit;font-size:13px;color:var(--grey-800)}
+
+/* 규칙 카드 */
+.rule{display:flex;align-items:center;gap:10px;background:var(--grey-50);
+  border-radius:var(--radius-md);padding:12px 14px;margin-bottom:8px;
+  animation:rise .4s var(--ease) both}
+.rule .badge{flex:none;font-size:11px;font-weight:700;line-height:1.4;border-radius:6px;padding:2px 8px}
+.badge-busy{background:#FDE8EA;color:var(--red-500)}
+.badge-avoid{background:var(--amber-cell);color:var(--amber-cell-text)}
+.badge-req{background:var(--blue-50);color:var(--blue-500)}
+.badge-opt{background:var(--grey-100);color:var(--grey-500)}
+.badge-host{background:var(--grey-800);color:#fff}
+.badge-me{background:var(--blue-500);color:#fff}
+.rule .txt{flex:1;font-size:14px;line-height:1.45;color:var(--grey-800)}
+.rule .txt .why{color:var(--grey-500);font-size:13px;margin-left:6px}
+.rule .del{display:flex;align-items:center;background:none;border:none;color:var(--grey-400);cursor:pointer;font-size:15px;line-height:1;padding:0 2px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* 질문 카드 */
+.qcard{border:1.5px solid var(--blue-500);border-radius:var(--radius-lg);padding:16px;margin-bottom:12px;
+  animation:rise .4s var(--ease) both}
+.qcard .qno{font-size:12px;font-weight:700;color:var(--blue-500);margin-bottom:4px}
+.qcard .qtext{font-size:15px;font-weight:600;color:var(--grey-900);margin-bottom:12px}
+.qcard .opts{display:flex;gap:8px;flex-wrap:wrap}
+.qcard .opts button{flex:1;min-width:72px;background:var(--blue-50);color:var(--blue-500);
+  border:none;border-radius:10px;padding:10px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}
+.qcard .opts button:hover{background:#D9EBFF}
+
+/* 주간 그리드 */
+.grid{display:grid;grid-template-columns:44px repeat(5,1fr);gap:4px;margin:12px 0 8px}
+.grid .hd{font-size:12px;color:var(--grey-500);text-align:center;font-weight:600;padding:4px 0}
+.grid .hr{font-size:12px;color:var(--grey-500);display:flex;align-items:center;justify-content:center;
+  font-variant-numeric:tabular-nums}
+.cell{height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:inherit;
+  transition:transform .15s var(--ease)}
+.cell:hover{transform:scale(1.04)}
+.cell.dead{background:var(--grey-100);color:var(--grey-400);cursor:pointer}
+.cell.warn{background:var(--amber-cell);color:var(--amber-cell-text)}
+.cell.clean{background:var(--green-cell);color:var(--green-500)}
+.cell.mine-busy{background:#FDE8EA;color:var(--red-500)}
+.cell.mine-avoid{background:var(--amber-cell);color:var(--amber-cell-text)}
+.cell.mine-ok{background:var(--blue-50);color:var(--blue-500)}
+.cell.pending{background:#EFEAFF;color:#6B4EFF}
+.cell.sel{outline:2px solid var(--blue-500)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--grey-600);margin-bottom:8px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+
+.infopanel{background:var(--grey-50);border-radius:var(--radius-md);padding:12px 14px;
+  font-size:13px;color:var(--grey-700);min-height:44px}
+.infopanel b{color:var(--grey-900)}
+.infopanel .ip-time{font-size:15px;font-weight:700;letter-spacing:-.2px}
+.infopanel .ip-time.dead{color:var(--red-500)}
+.infopanel .ip-time.warn{color:var(--amber-cell-text)}
+.infopanel .ip-time.clean{color:var(--green-500)}
+.infopanel .ip-row{display:flex;align-items:center;gap:8px;margin-top:8px;min-height:1.6em}
+.infopanel .badge{flex:none;font-size:11px;font-weight:700;line-height:1.4;border-radius:6px;padding:2px 8px}
+.badge-clean{background:var(--green-cell);color:var(--green-500)}
+
+/* 사람 리스트 */
+.person{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--grey-100)}
+.person:last-child{border-bottom:none}
+.person .avatar{flex:none;width:38px;height:38px;border-radius:50%;background:var(--blue-50);
+  color:var(--blue-500);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.person .info{flex:1;min-width:0}
+.person .nm{font-size:15px;font-weight:600;color:var(--grey-900);display:flex;align-items:center;gap:6px}
+.person .dt{font-size:13px;color:var(--grey-500)}
+.person .st{flex:none;font-size:13px;font-weight:600;color:var(--grey-400)}
+.person .st.done{color:var(--green-500)}
+.ico-check{display:inline-block;width:20px;height:20px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='none'%3E%3Cpath fill='url(%23SVG1sx23czc)' d='M4.5 2A2.5 2.5 0 0 0 2 4.5v7A2.5 2.5 0 0 0 4.5 14h7a2.5 2.5 0 0 0 2.5-2.5v-7A2.5 2.5 0 0 0 11.5 2z'/%3E%3Cpath fill='url(%23SVGMeoSkk9s)' d='m10.854 6.854l-3.5 3.5a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 9.293l3.146-3.147a.5.5 0 0 1 .708.708'/%3E%3Cdefs%3E%3ClinearGradient id='SVG1sx23czc' x1='2.429' x2='10.71' y1='4.25' y2='12.854' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%2336dff1'/%3E%3Cstop offset='1' stop-color='%232764e7'/%3E%3C/linearGradient%3E%3ClinearGradient id='SVGMeoSkk9s' x1='6.154' x2='8.802' y1='6.346' y2='14.902' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23b3e0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.person.pop{animation:rise .4s var(--ease) both}
+
+/* 완료 배너 */
+.banner-done{background:var(--blue-50);border-radius:var(--radius-lg);padding:16px 18px;
+  display:flex;gap:6px;align-items:center;justify-content:center;margin-bottom:16px;color:var(--blue-600);font-weight:600}
+.banner-wait{background:var(--grey-100);border-radius:var(--radius-lg);padding:16px 18px;
+  display:flex;gap:6px;align-items:center;justify-content:center;margin-bottom:16px;color:var(--grey-600);font-weight:600}
+.ico-wait{display:inline-block;width:20px;height:20px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none'%3E%3Cpath fill='url(%23SVGVwWdHdlx)' d='M11.5 5a6.5 6.5 0 0 1 5.675 9.672l.796 2.082a1 1 0 0 1-1.204 1.32l-2.488-.697A6.5 6.5 0 1 1 11.5 5'/%3E%3Cpath fill='url(%23SVGjK4Hwd0D)' d='M8.538 2a6.5 6.5 0 0 0-5.674 9.672l-.796 2.082a1 1 0 0 0 1.204 1.32l2.487-.697A6.5 6.5 0 1 0 8.539 2'/%3E%3Cpath fill='url(%23SVGaVdeRbQa)' d='M8.493 6.025c-.358.07-.75.302-1.058.846a.5.5 0 0 1-.87-.495c.441-.775 1.068-1.202 1.736-1.333a2.43 2.43 0 0 1 1.792.362c.484.32.875.843.887 1.47c.013.655-.385 1.245-1.119 1.679c-.498.295-.692.495-.775.628c-.07.111-.086.213-.086.442a.5.5 0 0 1-1 0c0-.272.014-.611.237-.97c.21-.337.569-.638 1.115-.96c.535-.317.632-.619.629-.799c-.005-.206-.142-.46-.44-.656a1.43 1.43 0 0 0-1.048-.214m.257 6.599a.75.75 0 1 1 0-1.5a.75.75 0 0 1 0 1.5'/%3E%3Cdefs%3E%3ClinearGradient id='SVGjK4Hwd0D' x1='2' x2='15.112' y1='2' y2='15.038' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%230fafff'/%3E%3Cstop offset='1' stop-color='%232764e7'/%3E%3C/linearGradient%3E%3ClinearGradient id='SVGaVdeRbQa' x1='6.892' x2='8.957' y1='5.134' y2='12.956' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23fdfdfd'/%3E%3Cstop offset='1' stop-color='%23cceaff'/%3E%3C/linearGradient%3E%3CradialGradient id='SVGVwWdHdlx' cx='0' cy='0' r='1' gradientTransform='matrix(6 7 -7 6 8.5 8.5)' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='.63' stop-color='%233d35b1'/%3E%3Cstop offset='.85' stop-color='%236553c9'/%3E%3Cstop offset='1' stop-color='%237660d3'/%3E%3C/radialGradient%3E%3C/defs%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+
+/* 후보 카드 */
+.cand{border:1.5px solid var(--grey-200);border-radius:var(--radius-lg);padding:18px;margin-bottom:12px;
+  animation:rise .4s var(--ease) both}
+.cand.top{border-color:var(--blue-500);background:#FBFDFF}
+.cand .rk{font-size:12px;font-weight:700;color:var(--grey-500);margin-bottom:2px}
+.cand.top .rk{color:var(--blue-500)}
+.cand .tm{font-size:20px;font-weight:700;color:var(--grey-900);font-variant-numeric:tabular-nums}
+.cand .rs{font-size:13px;color:var(--grey-600);margin-top:4px}
+.cand .vr{margin-top:10px;font-size:13px;font-weight:600}
+.cand .vr.ok{color:var(--green-500)}
+.cand .vr.bad{color:var(--red-500)}
+.cand.broken{opacity:.55}
+.votebtns{display:flex;gap:8px;margin-top:12px}
+.votebtns button{flex:1;border:none;border-radius:10px;padding:10px;font-weight:600;font-size:13px;
+  cursor:pointer;font-family:inherit;background:var(--grey-100);color:var(--grey-600)}
+.votebtns button.on-ok{background:var(--green-cell);color:var(--green-500)}
+.votebtns button.on-avoid{background:var(--amber-cell);color:var(--amber-cell-text)}
+.votebtns button.on-busy{background:#FDE8EA;color:var(--red-500)}
+
+.seg{display:flex;background:var(--grey-100);border-radius:12px;padding:4px;margin-bottom:20px}
+.seg button{flex:1;border:none;border-radius:9px;padding:9px;font-weight:600;font-size:13px;
+  cursor:pointer;font-family:inherit;background:transparent;color:var(--grey-500)}
+.seg button.on{background:#fff;color:var(--grey-900);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+
+/* 확정 티켓 */
+.card-ticket{background:var(--white);border-radius:var(--radius-xl);overflow:hidden;margin-bottom:16px;
+  box-shadow:inset 0 0 0 1px var(--grey-200),0 2px 10px rgba(0,0,0,.04)}
+.ticket-main{padding:24px 20px 20px;text-align:center}
+.ticket-badge{display:inline-flex;align-items:center;gap:4px;background:var(--green-cell);color:var(--green-500);
+  font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.ticket-badge svg{width:14px;height:14px}
+.ticket-main__date{font-size:22px;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.ticket-main__time{font-size:17px;color:var(--grey-600);margin-top:4px;font-variant-numeric:tabular-nums}
+.ticket-main__time .dash{margin-left:0.14em}
+.ticket-divider{position:relative;border-top:2px dashed var(--grey-200)}
+.ticket-divider::before,.ticket-divider::after{content:"";position:absolute;top:-9px;
+  width:16px;height:16px;border-radius:50%;background:var(--grey-50);border:1px solid var(--grey-200)}
+.ticket-divider::before{left:-9px}
+.ticket-divider::after{right:-9px}
+.ticket-meta{display:flex;justify-content:space-between;padding:14px 20px;font-size:13px;color:var(--grey-600)}
+
+#toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--grey-800);color:#fff;font-size:13px;font-weight:600;border-radius:12px;
+  padding:12px 18px;opacity:0;transition:all .4s var(--ease);z-index:99;pointer-events:none;
+  max-width:calc(100vw - 24px);white-space:nowrap;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.notice{background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:var(--radius-md);
+  padding:10px 14px;font-size:13px;color:var(--amber-text);margin-bottom:16px}
+.notice b{font-weight:700}
+
+/* 이의제기 접수 알림 — 데모 배너(앰버)와 구분되는 블루 정보 카드 */
+.notice-obj{background:var(--blue-50);border-radius:var(--radius-md);
+  padding:14px 16px;font-size:14px;line-height:1.55;color:var(--grey-800);margin-bottom:16px}
+.notice-obj .obj-title{display:block;font-weight:700;color:var(--blue-600);margin-bottom:4px}
+.notice-obj .obj-line{display:block}
+.notice-obj b{font-weight:700}
+
+/* 직접 추가 폼 — 단계형 그룹 */
+.fgroup{margin-bottom:16px}
+.fieldlb{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--grey-500);margin-bottom:8px}
+.fieldlb .no{display:inline-flex;flex:none;width:16px;height:16px;border-radius:50%;background:var(--grey-200);
+  color:var(--grey-600);font-size:10px;font-weight:700;align-items:center;justify-content:center}
+
+/* 추천 서열 규칙 — 세로 스텝 */
+.rstep{display:flex;gap:12px;align-items:flex-start;padding:8px 0;position:relative}
+.rstep::before{content:'';position:absolute;left:11px;top:34px;bottom:-6px;width:2px;background:var(--grey-200)}
+.rstep:last-child::before{display:none}
+.rstep .rno{flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue-50);color:var(--blue-500);
+  font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;
+  position:relative;z-index:1}
+.rstep .rtit{font-size:14px;font-weight:600;color:var(--grey-900);line-height:1.5}
+.rstep .rdesc{font-size:13px;color:var(--grey-500);line-height:1.5;margin-top:1px}
+
+/* 확정 근거 — 팩트 행 */
+.fact{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px;color:var(--grey-700)}
+.fact b{color:var(--grey-900)}
+.fact .fic{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:12px;font-weight:700}
+.fact.ok .fic{background:var(--green-cell);color:var(--green-500)}
+.fact.warn .fic{background:var(--amber-cell);color:var(--amber-cell-text)}
+.fact.info .fic{background:var(--blue-50);color:var(--blue-500)}
+.divider{height:1px;background:var(--grey-100);margin:16px 0}
+.section-divider{height:12px;background:#F2F4F6;margin:0 -20px 24px} /* TDS grey100 계열 */
+.mt8{margin-top:8px}.mt16{margin-top:16px}.mb8{margin-bottom:8px}
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="roleBanner"></div>
+  <main id="app"></main>
+</div>
+<div id="ctrlbar">
+  <button class="ghost" data-act="restart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> 처음부터</button>
+  <button data-act="nav-prev">◀ 이전</button>
+  <button data-act="nav-next">다음 ▶</button>
+</div>
+<div id="toast"></div>
+
+<script>
+/* ==================================================================
+   ENGINE — 순수 로직 (파싱·가용성·그리드·후보 산출). DOM 의존 없음.
+   ================================================================== */
+/* ENGINE-START */
+const DAYS=['월','화','수','목','금'];
+const DAY_DATES=['13','14','15','16','17']; /* 2026-07-13(월)~17(금) */
+const HOURS=[10,11,12,13,14,15,16];
+const ALLDAYS=[0,1,2,3,4];
+function T(h,m){return h*60+(m||0);}
+function pad2(n){return String(n).padStart(2,'0');}
+function fmtT(min){return pad2(Math.floor(min/60))+':'+pad2(min%60);}
+function overlap(s1,e1,s2,e2){return s1<e2&&s2<e1;}
+function slotKey(d,h){return d+'-'+h;}
+
+function makeSeed(){
+  const all=(type,start,end,reason)=>ALLDAYS.map(d=>({type,day:d,start,end,reason}));
+  return [
+    {id:'lee',name:'이가영',roleLabel:'주최자·필수',required:true,host:true,
+     work:[T(10),T(19)],lunch:[T(12),T(13)],allClear:false,blocks:[
+      {type:'busy',day:3,start:T(14),end:T(16),reason:'임원 보고'},
+      {type:'avoid',day:0,start:0,end:T(12),reason:'주간회의 준비'}]},
+    {id:'yoon',name:'윤지은',roleLabel:'필수',required:true,
+     work:[T(8),T(17)],lunch:[T(12),T(13)],allClear:false,blocks:[
+      {type:'busy',day:2,start:0,end:T(24),reason:'종일 외근'}]
+      .concat(all('avoid',T(14),T(15),'집중근무 블록'))
+      .concat(all('avoid',T(16),T(24),'퇴근 직전'))},
+    {id:'park',name:'박은주',roleLabel:'필수',required:true,
+     work:[T(11),T(20)],lunch:[T(13),T(14)],allClear:false,blocks:[
+      {type:'busy',day:4,start:T(14),end:T(24),reason:'오후 반차'}]
+      .concat(all('avoid',T(11),T(12),'출근 직후'))},
+    {id:'kim',name:'김토스',roleLabel:'필수',required:true,live:true,
+     work:[T(9),T(18)],lunch:[T(12),T(13)],allClear:false,blocks:[]},
+    {id:'jung',name:'정지훈',roleLabel:'선택',required:false,
+     work:[T(9),T(18)],lunch:[T(12),T(13)],allClear:false,blocks:[
+      {type:'busy',day:3,start:0,end:T(24),reason:'외부 교육'},
+      {type:'avoid',day:1,start:0,end:T(12),reason:'스프린트 준비'}]},
+    {id:'choi',name:'최인영',roleLabel:'선택',required:false,
+     work:[T(9),T(18)],lunch:[T(12),T(13)],allClear:true,blocks:[]},
+  ];
+}
+
+/* 개인의 특정 슬롯 가용성: busy > 근무창 > 점심 > avoid > ok */
+function availabilityOf(p,day,s,e){
+  for(const b of p.blocks){
+    if(b.type==='busy'&&b.day===day&&overlap(s,e,b.start,b.end)) return {st:'busy',reason:b.reason};
+  }
+  if(s<p.work[0]||e>p.work[1]) return {st:'busy',reason:'근무 시간 외'};
+  if(overlap(s,e,p.lunch[0],p.lunch[1])) return {st:'busy',reason:'점심시간'};
+  const av=p.blocks.find(b=>b.type==='avoid'&&b.day===day&&overlap(s,e,b.start,b.end));
+  if(av) return {st:'avoid',reason:av.reason};
+  return {st:'ok'};
+}
+
+/* 슬롯 집계 — dead: 필수 불가 포함 / warn: 곤란(익명) 또는 선택 불가 / clean */
+function computeSlot(persons,day,hour,opts){
+  opts=opts||{};
+  const s=T(hour),e=T(hour+1);
+  const r={day,hour,key:slotKey(day,hour),state:'clean',deadBy:[],optBusy:[],warnAnon:0,penalty:0};
+  for(const p of persons){
+    if(opts.requiredOnly&&!p.required) continue;
+    const av=availabilityOf(p,day,s,e);
+    if(av.st==='busy'){
+      if(p.required) r.deadBy.push(p.name+' ('+av.reason+')');
+      else{ r.optBusy.push(p.name+' ('+av.reason+')'); r.penalty+=10; }
+    }else if(av.st==='avoid'){
+      r.warnAnon++; r.penalty+=p.required?3:1;
+    }
+  }
+  if(r.deadBy.length) r.state='dead';
+  else if(r.warnAnon+r.optBusy.length>0) r.state='warn';
+  return r;
+}
+
+function computeGrid(persons,opts){
+  return HOURS.map(h=>ALLDAYS.map(d=>computeSlot(persons,d,h,opts)));
+}
+
+function candidateReason(s){
+  const bits=['필수 전원 가능'];
+  bits.push('곤란 '+s.warnAnon+'명');
+  if(s.optBusy.length) bits.push('선택 불가: '+s.optBusy.join(', '));
+  return bits.join(' · ');
+}
+
+/* 서열: ①필수 불가 제외 ②감점 선택불가(10)>필수곤란(3)>선택곤란(1) ③동점 시 주 초반·이른 시간 */
+function computeCandidates(persons,opts){
+  opts=opts||{};
+  const ex=opts.excluded||[];
+  const list=[];
+  for(const h of HOURS) for(const d of ALLDAYS){
+    if(ex.indexOf(slotKey(d,h))>=0) continue;
+    const slot=computeSlot(persons,d,h,opts);
+    if(slot.state==='dead') continue;
+    list.push(slot);
+  }
+  list.sort((a,b)=>a.penalty-b.penalty||a.day-b.day||a.hour-b.hour);
+  return list.slice(0,3).map((s,i)=>Object.assign({},s,{rank:i+1,reasonText:candidateReason(s)}));
+}
+
+/* ---------- 자연어 파싱 (키워드 룰 기반 — LLM 미사용) ---------- */
+const BUSY_WORDS=['외근','휴가','반차','출장','교육','병원','면접','회의','보고','워크샵','워크숍','안 돼','안돼','안 되','안되','불가','못','빼','제외'];
+const AVOID_WORDS=['피하','곤란','별로','싫','어려','부담','웬만','가급적','애매','지양','선호하지 않','선호 안','내키지 않','힘들'];
+const BUSY_LABELS=['외근','휴가','반차','출장','교육','병원','면접','회의','보고'];
+
+function pmHour(h){h=+h;return h<=7?h+12:h;}
+
+/* 반환: {rules:[{type,days,start,end,reason,allday}], questions:[], unparsed:[], ignored:[{text,note}], lunch, workStart, workEnd} */
+function parseNL(text,kim){
+  const out={rules:[],questions:[],unparsed:[],ignored:[],lunch:null,workStart:null,workEnd:null};
+  const lunchEnd=(kim&&kim.lunch)?kim.lunch[1]:T(13);
+  const clauses=String(text||'')
+    .split(/,|\.|\n|;|·|그리고\s|이고\s|이며\s|인데\s|은데\s|는데\s/)
+    .map(s=>s.trim()).filter(s=>s.length>0);
+
+  for(let c of clauses){
+    /* 주말 언급 — 후보는 평일(월–금)만 잡히므로 안내 후, 나머지 조건만 계속 파싱 */
+    if(/주말/.test(c)){
+      out.ignored.push({text:c,note:'후보는 평일(월–금)에만 잡혀요 — 주말은 이미 제외돼 있어요'});
+      c=c.replace(/^.*?주말[^,]*?(?:빼고|제외하고|말고)\s*/,'').trim();
+      if(/주말/.test(c)||!/[월화수목금평오저아침점심\d]/.test(c)) continue;
+    }
+    /* 이번 주 언급 — 조율 대상은 다음 주 */
+    if(/이번\s*주/.test(c)){
+      out.ignored.push({text:c,note:'조율 대상은 다음 주(7/13–7/17)예요 — 이번 주 일정은 반영하지 않았어요'});
+      continue;
+    }
+
+    /* "~만 가능/돼요"(시간대 제한)는 전부-가능으로 오인하지 않도록 먼저 표시 */
+    const onlyM=/만\s*(?:가능|돼|되|괜찮|좋)/.test(c);
+
+    /* 전부 가능 표현은 규칙 없음 */
+    if(!onlyM&&/(?:다|전부|전체|모두)\s*가능|괜찮|상관\s*없|제약\s*없/.test(c)&&!/안\s*[돼되]|불가|못/.test(c)) continue;
+
+    /* 근무 창 언급 */
+    const ws=c.match(/출근[은는이가도]?\s*(?:보통\s*)?(\d{1,2})시\s*(반)?/)||c.match(/(\d{1,2})시\s*(반)?\s*출근/);
+    if(ws&&!/외근/.test(c)){ out.workStart=T(pmHour(ws[1])>12&&+ws[1]>7?+ws[1]:(+ws[1]<=6?+ws[1]+12:+ws[1]),ws[2]?30:0); continue; }
+    const we=c.match(/퇴근[은는이가도]?\s*(?:보통\s*)?(\d{1,2})시\s*(반)?/)||c.match(/(\d{1,2})시\s*(반)?\s*퇴근/);
+    if(we){ out.workEnd=T(pmHour(we[1]),we[2]?30:0); continue; }
+
+    /* 점심 시간 언급 ("점심 직후"는 아래 질문 분기로) */
+    const lm=c.match(/점심[은는이가]?\s*(?:보통\s*)?(\d{1,2})시\s*(반)?/);
+    if(lm&&!/직후|전후|직전/.test(c)){
+      const st=T(pmHour(lm[1]),lm[2]?30:0);
+      out.lunch=[st,st+60];
+      continue;
+    }
+
+    /* 요일 — "매주 화요일" 같은 반복 표현 포함 */
+    const days=[];
+    const dre=/([월화수목금])(?=요일|욜)/g;let m;
+    while((m=dre.exec(c))) { const i='월화수목금'.indexOf(m[1]); if(days.indexOf(i)<0)days.push(i); }
+    /* 기간 지정: "다음주 전부" 등은 조율 주간 전체(월–금)로 전개 */
+    if(/매일|평일|모든\s*요일|다음\s*주|담\s*주|일주일/.test(c)) for(const d of ALLDAYS) if(days.indexOf(d)<0)days.push(d);
+
+    /* 특정 날짜 (예: "7월 15일") — 조율 주간(7/13–17) 안이면 요일로 변환, 밖이면 안내만 */
+    const dm=c.match(/(?:(\d{1,2})월\s*)?(\d{1,2})일/);
+    if(dm){
+      const di=DAY_DATES.indexOf(String(+dm[2]));
+      if((!dm[1]||+dm[1]===7)&&di>=0){ if(days.indexOf(di)<0)days.push(di); }
+      else{
+        out.ignored.push({text:c,note:'조율 범위(7/13–7/17) 밖의 날짜예요 — 이번 조율에는 반영하지 않았어요'});
+        continue;
+      }
+    }
+
+    /* 유형 — 부드러운 거절(싫어요·선호하지 않아요 등)은 곤란, 명시적 거절은 불가 */
+    let type=null;
+    if(AVOID_WORDS.some(w=>c.includes(w))) type='avoid';
+    if(BUSY_WORDS.some(w=>c.includes(w))){
+      if(type==='avoid'){ if(/안\s*[돼되]|불가|못/.test(c)) type='busy'; }
+      else type='busy';
+    }
+    const label=BUSY_LABELS.find(w=>c.includes(w))||(/빼|제외/.test(c)?'제외 요청':(type==='avoid'?'피하고 싶은 시간':'일정 있음'));
+
+    /* 시간대 제한: "오후 6시 이후만 가능해요" — 가능 시간의 여집합을 불가로 등록 */
+    if(onlyM){
+      const dd=days.length?days:ALLDAYS.slice();
+      const hm=c.match(/(\d{1,2})시\s*(반)?\s*(?:(이후|부터)|(이전|전|까지))?\s*만/);
+      let spans=null,why=null;
+      if(hm){
+        let h=+hm[1];
+        if(/오후|저녁/.test(c)&&h<12)h+=12; else if(!/오전|아침/.test(c))h=pmHour(h);
+        const t=T(h,hm[2]?30:0);
+        if(hm[3]){spans=[[0,t]];why=fmtT(t)+' 이후만 가능';}
+        else if(hm[4]){spans=[[t,T(24)]];why=fmtT(t)+' 이전만 가능';}
+        else{spans=[[0,t],[t+60,T(24)]];why=fmtT(t)+'만 가능';}
+      }
+      else if(/오전\s*만|아침\s*만/.test(c)){spans=[[T(12),T(24)]];why='오전만 가능';}
+      else if(/오후\s*만/.test(c)){spans=[[0,T(12)]];why='오후만 가능';}
+      else if(/저녁\s*만/.test(c)){spans=[[0,T(16)]];why='저녁만 가능';}
+      if(spans){
+        for(const sp of spans) out.rules.push({type:'busy',days:dd,start:sp[0],end:sp[1],reason:why+' (그 외 시간 불가)',allday:false});
+        continue;
+      }
+      out.unparsed.push(c);continue;
+    }
+
+    /* "점심(시간) 이후/부터" — 점심 끝부터 하루 끝까지 ("직후"는 아래 질문 분기로) */
+    if(/점심(?:시간)?[은는이가도]?\s*(?:이후|부터)/.test(c)&&!/직후/.test(c)){
+      out.rules.push({type:type||'avoid',days:days.length?days:ALLDAYS.slice(),start:lunchEnd,end:T(24),reason:'점심시간 이후',allday:false});
+      continue;
+    }
+
+    /* 모호 표현 → 선택지형 질문 (최대 2개, 초과분은 폴백) */
+    if(/점심\s*직후|직후/.test(c)){
+      if(out.questions.length<2){
+        out.questions.push({
+          text:"'점심 직후'는 언제부터인가요?",
+          days:days.length?days:ALLDAYS.slice(),
+          options:[lunchEnd,lunchEnd+30,lunchEnd+60].map(t=>({
+            label:fmtT(t),
+            rule:{type:type||'avoid',days:days.length?days:ALLDAYS.slice(),start:t,end:t+60,reason:'점심 직후',allday:false}
+          }))
+        });
+      }else out.unparsed.push(c);
+      continue;
+    }
+    if(/반차/.test(c)&&!/오전|오후/.test(c)&&days.length){
+      if(out.questions.length<2){
+        out.questions.push({
+          text:"반차는 언제인가요?",days:days.slice(),
+          options:[
+            {label:'오전 반차',rule:{type:'busy',days:days.slice(),start:0,end:T(12),reason:'오전 반차',allday:false}},
+            {label:'오후 반차',rule:{type:'busy',days:days.slice(),start:T(12),end:T(24),reason:'오후 반차',allday:false}}
+          ]
+        });
+      }else out.unparsed.push(c);
+      continue;
+    }
+
+    /* 시간 구간 */
+    let span=null;
+    const allday=/종일|온종일|하루\s*종일|전부|전체/.test(c);
+    const range=c.match(/(\d{1,2})시\s*(반)?\s*(?:부터|에서|~|-|–|—)\s*(\d{1,2})시\s*(반)?/);
+    const after=c.match(/(\d{1,2})시\s*(반)?\s*(?:이후|부터)(?!\s*\d)/);
+    const before=c.match(/(\d{1,2})시\s*(반)?\s*(?:이전|전에|전까지|까지)/);
+    const single=c.match(/(\d{1,2})시\s*(반)?/);
+    if(range) span=[T(pmHour(range[1]),range[2]?30:0),T(pmHour(range[3]),range[4]?30:0)];
+    else if(after) span=[T(pmHour(after[1]),after[2]?30:0),T(24)];
+    else if(before) span=[0,T(pmHour(before[1]),before[2]?30:0)];
+    else if(single){
+      let h=+single[1];
+      if(/오후|저녁/.test(c)&&h<12)h+=12; else if(!/오전|아침/.test(c))h=pmHour(h);
+      const st=T(h,single[2]?30:0); span=[st,st+60];
+    }
+    else if(/오전|아침/.test(c)) span=[0,T(12)];
+    else if(/오후/.test(c)) span=[T(12),T(24)];
+    else if(/저녁|퇴근\s*직전|늦게/.test(c)) span=[T(16),T(24)];
+
+    if(!type&&!span&&!allday){ out.unparsed.push(c); continue; }
+    if(!type&&!days.length&&!allday&&!span){ out.unparsed.push(c); continue; }
+    if(!type) type='busy';
+    if(!span&&!allday&&!days.length){ out.unparsed.push(c); continue; }
+
+    out.rules.push({
+      type,
+      days:days.length?days:ALLDAYS.slice(),
+      start:(span&&!allday)?span[0]:0,
+      end:(span&&!allday)?span[1]:T(24),
+      reason:label,
+      allday:allday||!span
+    });
+  }
+  return out;
+}
+
+/* UI 레벨 규칙(days 배열) → 엔진 블록으로 전개 */
+function rulesToBlocks(rules){
+  const blocks=[];
+  for(const r of rules) for(const d of r.days)
+    blocks.push({type:r.type,day:d,start:r.start,end:r.end,reason:r.reason});
+  return blocks;
+}
+/* ENGINE-END */
+
+/* ==================================================================
+   UI — 상태·라우팅·렌더
+   ================================================================== */
+const PAGES=['p1','p2','p3','p4','p5'];
+let S;
+function initState(){
+  S={
+    persons:makeSeed(),
+    text:'',
+    rules:[],questions:[],unparsed:[],ignored:[],
+    parsedOnce:false,submitted:false,allClear:false,
+    interactions:0,
+    windowEditor:null, /* 'work'|'lunch'|null */
+    preset:{type:'busy',days:[],start:T(10),end:T(11)},
+    presetOpen:false,
+    p2Started:false,checked:{},allChecked:false,
+    p3view:'host',selectedCell:null,
+    p4stage:'host',kimVotes:{},verified:false,
+    round:1,confirmed:null,objected:false,acked:false,
+  };
+}
+const kim=()=>S.persons.find(p=>p.id==='kim');
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function curPage(){const h=location.hash.replace('#','');return PAGES.indexOf(h)>=0?h:'p1';}
+function goto(p){if(location.hash==='#'+p){render();}else{location.hash=p;}}
+let toastTimer=null;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+function ruleText(r){
+  const dayTxt=r.days.length===5?'매일':r.days.map(d=>DAYS[d]).join('·')+'요일';
+  const timeTxt=r.allday?'종일':(fmtT(r.start)+' – '+(r.end>=T(24)?'퇴근':fmtT(r.end)));
+  return dayTxt+' '+timeTxt;
+}
+
+/* ---------- 배너 ---------- */
+function bannerHTML(page){
+  let who='';
+  if(page==='p1') who='사용자의 화면 — <b>김토스</b> 역할 · 일정을 직접 입력해주세요';
+  else if(page==='p2') who='김토스 입력 완료 시 나머지 5명 응답은 <b>시드 데이터로 자동 주입</b>됩니다';
+  else if(page==='p3') who=S.p3view==='host'?'<b>주최자의 화면</b>입니다 (이가영)':'같은 시점, <b>사용자의 화면</b>입니다 (김토스)';
+  else if(page==='p4') who=S.p4stage==='verify'?'<b>사용자의 화면</b>입니다 (김토스) · 원탭 검증':'<b>주최자의 화면</b>입니다 (이가영) · 후보는 김토스 입력을 반영해 재계산됩니다';
+  else if(page==='p5') who='전원에게 발송되는 <b>확정 알림</b>입니다';
+  return '<span class="tag">DEMO</span><span>'+who+'</span>';
+}
+
+/* ---------- 그리드 렌더 ---------- */
+function gridHTML(){
+  const grid=computeGrid(S.persons);
+  let html='<div class="grid">';
+  html+='<div class="hd"></div>'+ALLDAYS.map(d=>'<div class="hd">'+DAYS[d]+' <span class="tnum" style="font-weight:400">'+DAY_DATES[d]+'</span></div>').join('');
+  HOURS.forEach((h,ri)=>{
+    const row=grid[ri];
+    html+='<div class="hr tnum">'+h+'시</div>';
+    row.forEach(c=>{
+      const selCls=(S.selectedCell&&S.selectedCell.key===c.key)?' sel':'';
+      const label=c.state==='dead'?'✕':(c.state==='warn'?String(c.warnAnon+c.optBusy.length):'✓');
+      html+='<button class="cell '+c.state+selCls+'" data-act="cell" data-d="'+c.day+'" data-h="'+c.hour+'">'+label+'</button>';
+    });
+  });
+  html+='</div>';
+  return html;
+}
+function legendHTML(){
+  return '<div class="legend">'
+    +'<span><i style="background:var(--grey-100)"></i>불가 포함 (제외)</span>'
+    +'<span><i style="background:var(--amber-cell)"></i>곤란 N명</span>'
+    +'<span><i style="background:var(--green-cell)"></i>전원 클린</span></div>';
+}
+function cellInfoHTML(view){
+  if(!S.selectedCell) return '<div class="infopanel caption">칸을 탭하면 상세를 볼 수 있어요</div>';
+  const {d,h}=S.selectedCell;
+  const c=computeSlot(S.persons,d,h);
+  const tm=DAYS[d]+'요일 '+h+':00 – '+(h+1)+':00';
+  let tone='clean',rows=[];
+  if(c.state==='dead'){
+    tone='dead';
+    rows.push('<span class="badge badge-busy">불가</span>'
+      +(view==='host'
+        ? '<span><b>'+esc(c.deadBy.join(', '))+'</b></span>'
+        : '<span>필수 참석자</span>'));
+  }else if(c.state==='warn'){
+    tone='warn';
+    if(c.warnAnon>0)
+      rows.push('<span class="badge badge-avoid">곤란</span><span><b>'+c.warnAnon+'명</b></span>');
+    if(c.optBusy.length)
+      rows.push('<span class="badge badge-busy">불가</span><span><b>'+esc(c.optBusy.join(', '))+'</b> <span class="caption">(선택 참석자)</span></span>');
+  }else{
+    rows.push('<span class="badge badge-clean">전원 클린</span>');
+  }
+  return '<div class="infopanel"><div class="ip-time '+tone+' tnum">'+tm+'</div>'
+    +rows.map(r=>'<div class="ip-row">'+r+'</div>').join('')+'</div>';
+}
+
+/* ---------- P1 ---------- */
+function miniStripHTML(){
+  const k=kim();
+  const tempKim=Object.assign({},k,{blocks:rulesToBlocks(S.rules)});
+  const pendingDays={};
+  S.questions.forEach(q=>q.days.forEach(d=>pendingDays[d]=true));
+  /* 사용자의 근무 창 전체를 시간 슬롯으로 전개 */
+  const stripHours=[];
+  for(let h=Math.floor(k.work[0]/60);h<Math.ceil(k.work[1]/60);h++)stripHours.push(h);
+  let html='<div class="grid" style="margin-top:8px">';
+  html+='<div class="hd"></div>'+ALLDAYS.map(d=>'<div class="hd">'+DAYS[d]+'</div>').join('');
+  stripHours.forEach(h=>{
+    html+='<div class="hr tnum">'+h+'시</div>';
+    ALLDAYS.forEach(d=>{
+      const av=availabilityOf(tempKim,d,T(h),T(h+1));
+      let cls='mine-ok',label='';
+      if(av.st==='busy'){cls='mine-busy';label='✕';}
+      else if(av.st==='avoid'){cls='mine-avoid';label='△';}
+      if(av.st==='ok'&&pendingDays[d]){cls='pending';label='?';}
+      html+='<div class="cell '+cls+'" style="height:26px;cursor:default">'+label+'</div>';
+    });
+  });
+  html+='</div><div class="legend">'
+    +'<span><i style="background:#FDE8EA"></i>불가</span>'
+    +'<span><i style="background:var(--amber-cell)"></i>곤란</span>'
+    +'<span><i style="background:var(--blue-50)"></i>가능</span></div>';
+  return html;
+}
+
+function windowEditorHTML(which){
+  const k=kim();
+  const cur=which==='work'?k.work:k.lunch;
+  const opts=[];
+  for(let t=T(7);t<=T(21);t+=30) opts.push(t);
+  const sel=(id,v)=>'<select class="sel" id="'+id+'" data-act-change="noop">'
+    +opts.map(t=>'<option value="'+t+'"'+(t===v?' selected':'')+'>'+fmtT(t)+'</option>').join('')+'</select>';
+  return '<div class="card flat" style="position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);display:inline-flex;gap:8px;align-items:center;padding:10px 12px;margin-bottom:0;white-space:nowrap;z-index:5">'
+    +sel('wsel-s',cur[0])+'<span class="caption">–</span>'+sel('wsel-e',cur[1])
+    +'<button class="btn btn-ghost-blue btn-sm" data-act="saveWindow" data-w="'+which+'">저장</button></div>';
+}
+
+function presetFormHTML(){
+  const p=S.preset;
+  const onCls=p.type==='busy'?' on-busy':' on-avoid';
+  const hourOpts=(v)=>{let s='';for(let h=8;h<=19;h++)s+='<option value="'+T(h)+'"'+(T(h)===v?' selected':'')+'>'+h+':00</option>';return s;};
+  return '<div class="card flat">'
+    +'<h4>직접 추가하기</h4>'
+    +'<div class="fgroup"><div class="fieldlb"><span class="no">1</span>어떤 조건인가요?</div>'
+      +'<div style="display:flex;gap:8px">'
+      +'<button class="chip'+(p.type==='busy'?' on-busy':'')+'" style="flex:1;justify-content:center" data-act="preset-type" data-v="busy">불가 · 안 돼요</button>'
+      +'<button class="chip'+(p.type==='avoid'?' on-avoid':'')+'" style="flex:1;justify-content:center" data-act="preset-type" data-v="avoid">곤란 · 피하고 싶어요</button></div></div>'
+    +'<div class="fgroup"><div class="fieldlb"><span class="no">2</span>어느 요일인가요? <span style="font-weight:400">· 여러 개 선택 가능</span></div>'
+      +'<div style="display:flex;gap:6px">'
+      +ALLDAYS.map(d=>'<button class="chip'+(p.days.indexOf(d)>=0?onCls:'')+'" style="flex:1;justify-content:center" data-act="preset-day" data-d="'+d+'">'+DAYS[d]+'</button>').join('')+'</div></div>'
+    +'<div class="fgroup"><div class="fieldlb"><span class="no">3</span>몇 시부터 몇 시까지인가요?</div>'
+      +'<div style="display:flex;gap:6px;margin-bottom:8px">'
+      +'<button class="chip'+(p.start===T(9)&&p.end===T(12)?onCls:'')+'" style="flex:1;justify-content:center" data-act="preset-span" data-s="'+T(9)+'" data-e="'+T(12)+'">오전 전체</button>'
+      +'<button class="chip'+(p.start===T(12)&&p.end===T(19)?onCls:'')+'" style="flex:1;justify-content:center" data-act="preset-span" data-s="'+T(12)+'" data-e="'+T(19)+'">오후 전체</button></div>'
+      +'<div style="display:flex;gap:8px;align-items:center">'
+      +'<span class="caption">직접 선택</span>'
+      +'<select class="sel" id="preset-s">'+hourOpts(p.start)+'</select><span class="caption">–</span>'
+      +'<select class="sel" id="preset-e">'+hourOpts(p.end)+'</select></div></div>'
+    +'<button class="btn btn-ghost-blue btn-full" data-act="preset-add">이 조건 추가</button></div>';
+}
+
+function p1HTML(){
+  const k=kim();
+  const canAllClear=S.rules.length===0&&S.questions.length===0;
+  const canSubmit=S.parsedOnce&&S.rules.length>0&&S.questions.length===0;
+  let html='<section class="page">';
+  html+='<div class="pagehead"><div class="step">P1 · 제약 입력</div>'
+    +'<h2>안 되거나,<br>피하고 싶은 시간을 알려주세요</h2>'
+    +'<p class="sub">다음 주 팀 회의 시간 잡기 · 이가영님 요청 · 1시간 · <b>필수 참석</b></p></div>';
+
+  const PENCIL='<svg class="pencil" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>';
+  html+='<div class="section-divider"></div>';
+  html+='<div class="caption" style="margin-bottom:6px;text-align:center">기본 설정 · 탭해서 수정하세요</div>';
+  html+='<div style="display:flex;gap:8px;margin-bottom:'+(S.windowEditor?'72px':'12px')+';flex-wrap:wrap;justify-content:center;align-items:flex-start">'
+    +'<div style="position:relative;display:flex;justify-content:center">'
+      +'<button class="chip'+(S.windowEditor==='work'?' on':'')+'" data-act="chip-window" data-w="work"><span class="ico ico-work"></span><span>근무 <span class="tnum">'+fmtT(k.work[0])+' – '+fmtT(k.work[1])+'</span></span>'+PENCIL+'</button>'
+      +(S.windowEditor==='work'?windowEditorHTML('work'):'')
+    +'</div>'
+    +'<div style="position:relative;display:flex;justify-content:center">'
+      +'<button class="chip'+(S.windowEditor==='lunch'?' on':'')+'" data-act="chip-window" data-w="lunch"><span class="ico ico-lunch"></span><span>점심 <span class="tnum">'+fmtT(k.lunch[0])+' – '+fmtT(k.lunch[1])+'</span></span>'+PENCIL+'</button>'
+      +(S.windowEditor==='lunch'?windowEditorHTML('lunch'):'')
+    +'</div></div>';
+
+  html+='<textarea class="input" id="nlinput" rows="4" placeholder="예: 수요일은 종일 외근이고, 목요일 점심 직후는 피하고 싶어요">'+esc(S.text)+'</textarea>';
+  html+='<div style="display:flex;gap:10px;margin-top:12px">'
+    +'<button class="btn btn-secondary" style="flex:1" data-act="allclear"'+(canAllClear?'':' disabled')+'>다 가능해요</button>'
+    +'<button class="btn btn-primary" style="flex:1" data-act="parse">입력 완료</button></div>';
+
+  if(S.parsedOnce){
+    html+='<div class="divider"></div><h3>이렇게 이해했어요</h3>';
+    if(S.rules.length===0&&S.questions.length===0)
+      html+='<p class="sub mt8">등록된 제약이 없어요. "다 가능해요"를 누르면 그대로 제출돼요.</p>';
+    html+='<div class="mt16">';
+    let newRuleIdx=0; /* 이미 화면에 있던 카드는 재렌더 시 애니메이션 반복 금지 */
+    S.rules.forEach((r,i)=>{
+      const anim=r._animated?'animation:none':'animation-delay:'+(newRuleIdx++*90)+'ms';
+      r._animated=true;
+      html+='<div class="rule" style="'+anim+'">'
+        +'<span class="badge '+(r.type==='busy'?'badge-busy':'badge-avoid')+'">'+(r.type==='busy'?'불가':'곤란')+'</span>'
+        +'<div class="txt"><b>'+ruleText(r)+'</b> <span class="why">'+esc(r.reason)+'</span></div>'
+        +'<button class="del" data-act="delRule" data-i="'+i+'">✕</button></div>';
+    });
+    html+='</div>';
+    S.questions.forEach((q,qi)=>{
+      const qanim=q._animated?' style="animation:none"':'';
+      q._animated=true;
+      html+='<div class="qcard"'+qanim+'><div class="qno">질문 '+(qi+1)+'/'+S.questions.length+' · 모호한 표현을 확인할게요</div>'
+        +'<div class="qtext">'+esc(q.text)+'</div><div class="opts">'
+        +q.options.map((o,oi)=>'<button data-act="answerQ" data-q="'+qi+'" data-o="'+oi+'">'+esc(o.label)+'</button>').join('')
+        +'</div></div>';
+    });
+    if(S.unparsed.length){
+      html+='<div class="card flat"><h4>이 부분은 이해하지 못했어요</h4>'
+        +S.unparsed.map(u=>'<p class="caption">"'+esc(u)+'"</p>').join('')
+        +'<p class="caption mt8">아래에서 직접 추가해 주세요 👇</p></div>';
+      S.presetOpen=true;
+    }
+    if(S.ignored.length){
+      html+='<div class="card flat"><h4>참고만 하고 규칙에는 반영하지 않았어요</h4>'
+        +S.ignored.map(g=>'<p class="caption">"'+esc(g.text)+'" — '+esc(g.note)+'</p>').join('')+'</div>';
+    }
+    html+='<button class="chip mt8" data-act="preset-toggle">'+(S.presetOpen?'직접 추가 닫기':'+ 프리셋으로 직접 추가')+'</button>';
+    if(S.presetOpen) html+='<div class="mt8">'+presetFormHTML()+'</div>';
+    html+='<h4 class="mt16" style="font-weight:600;color:var(--grey-900)">내 주간 스트립</h4>'+miniStripHTML();
+    html+='<button class="btn btn-primary btn-full mt16" data-act="submitP1"'+(canSubmit?'':' disabled')+'>'
+      +(S.questions.length>0?'질문에 답하면 제출할 수 있어요':'이대로 저장하고 다음')+'</button>';
+  }
+  html+='</section>';
+  return html;
+}
+
+/* ---------- P2 ---------- */
+function p2HTML(){
+  const order=['kim','lee','yoon','park','jung','choi'];
+  let html='<section class="page">';
+  html+='<div class="pagehead"><div class="step">P2 · 응답 현황</div><h2>모두의 응답이<br>모였어요</h2></div>';
+  html+=S.allChecked
+    ? '<div class="banner-done"><span class="ico-check"></span>6명 전원 입력 완료</div>'
+    : '<div class="banner-wait"><span class="ico-wait"></span>응답을 기다리고 있어요…</div>';
+  html+='<div class="card">';
+  order.forEach(id=>{
+    const p=S.persons.find(x=>x.id===id);
+    const done=!!S.checked[id];
+    const bst='font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px';
+    html+='<div class="person'+(done?' pop':'')+'">'
+      +'<div class="avatar">'+p.name[0]+'</div>'
+      +'<div class="info"><div class="nm">'+p.name
+      +(id==='kim'?' <span class="badge badge-me" style="'+bst+'">본인</span>':'')
+      +(p.host?' <span class="badge badge-host" style="'+bst+'">주최자</span>':'')
+      +' <span class="badge '+(p.required?'badge-req':'badge-opt')+'" style="'+bst+'">'+(p.required?'필수':'선택')+'</span></div></div>'
+      +'<div class="st'+(done?' done':'')+'">'+(done?'✓ 입력 완료':'대기 중')+'</div></div>';
+  });
+  html+='</div>';
+  html+='<p class="caption"><span class="ico-deadline"></span>기한(수 18:00)이 지나면 응답 기준으로 자동 진행돼요</p>';
+  html+='<button class="btn btn-primary btn-full mt16" data-act="goto" data-p="p3"'+(S.allChecked?'':' disabled')+'>전체 스케줄 확인하기</button>';
+  html+='</section>';
+  return html;
+}
+function startP2Sequence(){
+  if(S.p2Started){return;}
+  S.p2Started=true;
+  const order=['kim','lee','yoon','park','jung','choi'];
+  order.forEach((id,i)=>{
+    setTimeout(()=>{
+      S.checked[id]=true;
+      if(i===order.length-1) S.allChecked=true;
+      if(curPage()==='p2') render();
+    },400+i*500);
+  });
+}
+
+/* ---------- P3 ---------- */
+function personConstraintText(p){
+  if(p.allClear) return '"다 가능해요" 명시 선택';
+  const busy=p.blocks.filter(b=>b.type==='busy');
+  const parts=busy.map(b=>{
+    const t=(b.start<=0&&b.end>=T(24))?'종일':fmtT(b.start)+' – '+(b.end>=T(24)?'끝':fmtT(b.end));
+    return DAYS[b.day]+' '+t+' '+b.reason;
+  });
+  const win='근무 '+fmtT(p.work[0])+' – '+fmtT(p.work[1])+' · 점심 '+fmtT(p.lunch[0])+' – '+fmtT(p.lunch[1]);
+  return (parts.length?parts.join(' / ')+' · ':'제약 없음 · ')+win;
+}
+function p3HTML(){
+  let html='<section class="page">';
+  html+='<div class="pagehead"><div class="step">P3 · 상황 파악</div><h2>'
+    +(S.p3view==='host'?'누가, 왜 안 되는지<br>한눈에 보세요':'내 사정은<br>나만 볼 수 있어요')+'</h2></div>';
+  html+='<div class="seg">'
+    +'<button class="'+(S.p3view==='host'?'on':'')+'" data-act="p3view" data-v="host">주최자 뷰 (이가영)</button>'
+    +'<button class="'+(S.p3view==='guest'?'on':'')+'" data-act="p3view" data-v="guest">참석자 뷰 (김토스)</button></div>';
+
+  if(S.p3view==='host'){
+    html+='<div class="card"><h4>불가능한 스케줄</h4>';
+    S.persons.forEach(p=>{
+      html+='<div class="person"><div class="avatar">'+p.name[0]+'</div>'
+        +'<div class="info"><div class="nm">'+p.name+' <span class="caption">'+p.roleLabel+'</span></div>'
+        +'<div class="dt">'+esc(personConstraintText(p))+'</div></div>'
+        +'<div class="st done">✓</div></div>';
+    });
+    html+='<p class="caption mt8">곤란(피하고 싶은 시간)은 여기에 표시하지 않아요</p></div>';
+    html+='<div class="section-divider"></div>';
+    html+='<h3>가능한 스케줄</h3>'+legendHTML()+gridHTML()+cellInfoHTML('host');
+    html+='<button class="btn btn-primary btn-full mt16" data-act="goto" data-p="p4">최종 일정 선택하기</button>';
+  }else{
+    html+='<div class="card flat"><h4>내 입력 (김토스)</h4>';
+    const k=kim();
+    if(k.allClear) html+='<p class="sub">"다 가능해요"를 선택했어요</p>';
+    else if(k.blocks.length===0) html+='<p class="sub">등록한 제약이 없어요</p>';
+    else k.blocks.filter((b,i,arr)=>arr.findIndex(x=>x.type===b.type&&x.start===b.start&&x.end===b.end&&x.reason===b.reason)===i)
+      .forEach(b=>{
+        const dayList=k.blocks.filter(x=>x.type===b.type&&x.start===b.start&&x.end===b.end&&x.reason===b.reason).map(x=>DAYS[x.day]);
+        html+='<div class="rule"><span class="badge '+(b.type==='busy'?'badge-busy':'badge-avoid')+'">'+(b.type==='busy'?'불가':'곤란')+'</span>'
+          +'<div class="txt"><b>'+(dayList.length===5?'매일':dayList.join('·')+'요일')+' '
+          +((b.start<=0&&b.end>=T(24))?'종일':fmtT(b.start)+' – '+(b.end>=T(24)?'퇴근':fmtT(b.end)))
+          +'</b> <span class="why">'+esc(b.reason)+'</span></div></div>';
+      });
+    html+='</div>';
+    html+='<div class="section-divider"></div>';
+    html+='<h3>가능한 스케줄</h3>'+legendHTML()+gridHTML()+cellInfoHTML('guest');
+    html+='<p class="caption mt8">🔒 누가 곤란한지는 서로에게 보이지 않고, 인원수만 집계돼요</p>';
+  }
+  html+='</section>';
+  return html;
+}
+
+/* ---------- P4 ---------- */
+function currentCandidates(){
+  if(S.round===2){
+    const broken=Object.keys(S.kimVotes).filter(k=>S.kimVotes[k]==='busy');
+    return computeCandidates(S.persons,{requiredOnly:true,excluded:broken});
+  }
+  return computeCandidates(S.persons);
+}
+function candCardHTML(c,i,extra){
+  return '<div class="cand'+(i===0?' top':'')+(extra&&extra.broken?' broken':'')+'" style="animation-delay:'+(i*100)+'ms">'
+    +'<div class="rk">'+(i+1)+'순위'+(i===0?' · 추천':'')+'</div>'
+    +'<div class="tm">'+DAYS[c.day]+'요일 '+pad2(c.hour)+':00 – '+pad2(c.hour+1)+':00</div>'
+    +'<div class="rs">'+esc(c.reasonText)+'</div>'
+    +(extra?extra.body||'':'')
+    +'</div>';
+}
+function p4HTML(){
+  const cands=currentCandidates();
+  let html='<section class="page">';
+  html+='<div class="pagehead"><div class="step">P4 · 후보 추천 + 원탭 검증</div><h2>'
+    +(S.p4stage==='verify'?'이 시간, 정말<br>괜찮으세요?':S.p4stage==='result'?'검증이 끝났어요<br>확정해주세요':'모두의 사정을 담아<br>3개로 좁혔어요')+'</h2></div>';
+
+  if(S.p4stage==='host'){
+    html+='<div class="card flat" style="padding:16px 20px">'
+      +'<h4 style="margin-bottom:6px">순위는 이렇게 정했어요</h4>'
+      +'<div class="rstep"><span class="rno">1</span><div><div class="rtit">안 되는 시간부터 제외</div>'
+        +'<div class="rdesc">필수 참석자가 불가능한 시간은 후보에서 빼요</div></div></div>'
+      +'<div class="rstep"><span class="rno">2</span><div><div class="rtit">불편이 적은 순으로 정렬</div>'
+        +'<div class="rdesc">선택 불가 &gt; 필수 곤란 &gt; 선택 곤란 순으로 크게 감점해요</div></div></div>'
+      +'<div class="rstep"><span class="rno">3</span><div><div class="rtit">같으면 빠른 시간 먼저</div>'
+        +'<div class="rdesc">동점이면 주 초반·이른 시간을 추천해요</div></div></div>'
+      +'</div>';
+    if(cands.length===0) html+='<div class="notice">가능한 후보가 없어요 — 2라운드(필수 조건만)로 재계산이 필요해요</div>';
+    cands.forEach((c,i)=>html+=candCardHTML(c,i));
+    html+='<button class="btn btn-primary btn-full mt16" data-act="sendVerify"'+(cands.length?'':' disabled')+'>팀원들에게 보내기</button>';
+    html+='<p class="caption mt8">캘린더가 없어 기억에 의존한 입력이니, 확정 전에 참석자에게 원탭 검증을 보내 누락을 보정해요</p>';
+  }
+  else if(S.p4stage==='verify'){
+    html+='<p class="sub mb8">각 후보를 한 번씩 탭해 주세요. 탭하면 바로 저장되니 따로 제출할 필요가 없어요</p>';
+    cands.forEach((c,i)=>{
+      const v=S.kimVotes[c.key];
+      html+=candCardHTML(c,i,{body:'<div class="votebtns">'
+        +'<button class="'+(v==='ok'?'on-ok':'')+'" data-act="vote" data-k="'+c.key+'" data-v="ok">가능</button>'
+        +'<button class="'+(v==='avoid'?'on-avoid':'')+'" data-act="vote" data-k="'+c.key+'" data-v="avoid">곤란</button>'
+        +'<button class="'+(v==='busy'?'on-busy':'')+'" data-act="vote" data-k="'+c.key+'" data-v="busy">불가</button></div>'});
+    });
+    html+='<button class="btn btn-primary btn-full mt16" data-act="verifyResult">확정하기</button>';
+    html+='<p class="caption mt8">데모: 나머지 5명의 검증 응답은 "가능"으로 자동 회신 처리돼요</p>';
+  }
+  else{ /* result */
+    const broken=cands.filter(c=>S.kimVotes[c.key]==='busy');
+    const allBroken=cands.length>0&&broken.length===cands.length;
+    if(allBroken&&S.round===1){
+      html+='<div class="notice"><b>후보 3개가 모두 깨졌어요</b> — 필수 참석자 조건만으로 재계산하는 2라운드로 넘어가요</div>';
+      html+='<button class="btn btn-primary btn-full" data-act="round2">2라운드 후보 다시 계산</button>';
+    }else{
+      if(S.round===2) html+='<div class="notice"><b>2라운드</b> — 필수 참석자 조건만으로 재계산한 후보예요 (선택 참석자 제약 제외)</div>';
+      cands.forEach((c,i)=>{
+        const v=S.kimVotes[c.key];
+        const isBroken=v==='busy';
+        let vr;
+        if(isBroken) vr='<div class="vr bad">검증: 김토스 불가 · 후보에서 제외</div>';
+        else if(v==='avoid') vr='<div class="vr" style="color:var(--amber-cell-text)">검증: 가능 5 · 곤란 1</div>';
+        else vr='<div class="vr ok">검증: 6명 전원 가능 ✓</div>';
+        html+=candCardHTML(c,i,{broken:isBroken,body:vr
+          +(isBroken?'':'<button class="btn btn-ghost-blue btn-sm mt8" data-act="confirm" data-d="'+c.day+'" data-h="'+c.hour+'">이 시간으로 확정</button>')});
+      });
+    }
+  }
+  html+='</section>';
+  return html;
+}
+
+/* ---------- P5 ---------- */
+function p5HTML(){
+  const c=S.confirmed||{day:0,hour:15};
+  const slot=computeSlot(S.persons,c.day,c.hour);
+  const v=S.kimVotes[slotKey(c.day,c.hour)];
+  const gonran=v==='avoid'?slot.warnAnon+1:slot.warnAnon;
+  let html='<section class="page">';
+  html+='<div class="pagehead"><div class="step">P5 · 확정 통보</div><h2>다음주 팀 회의 시간이<br>확정됐어요</h2></div>';
+  html+='<div class="card-ticket">'
+    +'<div class="ticket-main">'
+      +'<span class="ticket-badge">'
+        +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+        +'일정 확정</span>'
+      +'<div class="ticket-main__date">7월 '+DAY_DATES[c.day]+'일 '+DAYS[c.day]+'요일</div>'
+      +'<div class="ticket-main__time">'+pad2(c.hour)+':00<span class="dash">–</span>'+pad2(c.hour+1)+':00</div>'
+    +'</div>'
+    +'<div class="ticket-divider"></div>'
+    +'<div class="ticket-meta"><span>주최 이가영</span><span>필수 4명 + 선택 2명</span></div>'
+    +'</div>';
+  html+='<div class="card"><h4>왜 이 시간인가요?</h4>'
+    +'<div class="fact ok"><span class="fic">✓</span><span>필수 참석자 <b class="tnum">4명 전원 가능</b></span></div>'
+    +'<div class="fact ok"><span class="fic">✓</span><span>원탭 검증 응답 <b class="tnum">6/6</b></span></div>'
+    +(gonran
+      ?'<div class="fact warn"><span class="fic">△</span><span>곤란 <b class="tnum">'+gonran+'명</b></span></div>'
+      :'<div class="fact ok"><span class="fic">✓</span><span>곤란한 사람 <b>없음</b></span></div>')
+    +(S.round===2?'<div class="fact info"><span class="fic">2</span><span><b>2라운드 재계산</b>으로 확정된 시간이에요</span></div>':'')
+    +'</div>';
+  if(S.objected){
+    const next=computeCandidates(S.persons,{excluded:[slotKey(c.day,c.hour)].concat(Object.keys(S.kimVotes).filter(k=>S.kimVotes[k]==='busy'))})[0];
+    html+='<div class="notice-obj">'
+      +'<span class="obj-title">이의제기가 접수됐어요</span>'
+      +'<span class="obj-line">주최자에게 바로 알림이 갔어요.</span>'
+      +(next?'<span class="obj-line">대신 이 시간은 어때요? <b class="tnum">'+DAYS[next.day]+'요일 '+pad2(next.hour)+':00</b> ('+esc(next.reasonText)+')</span>':'')
+      +'</div>';
+  }
+  html+='<div class="cta-row">'
+    +'<button class="btn btn-secondary" data-act="objection"'+(S.objected?' disabled':'')+'>이 시간 안 돼요</button>'
+    +'<button class="btn btn-primary" data-act="ack">'+(S.acked?'확인 완료 ✓':'확인했어요')+'</button>'
+    +'</div>'
+    +'<p class="caption mt8" style="text-align:center">이의제기 시 주최자에게 즉시 알림이 가요</p>';
+  html+='</section>';
+  return html;
+}
+
+/* ---------- 렌더 & 라우팅 ---------- */
+let lastView=null; /* 페이지/뷰가 실제로 바뀔 때만 상단 스크롤 — 같은 화면 내 재렌더(칩 토글 등)는 스크롤 유지 */
+function render(){
+  const page=curPage();
+  document.getElementById('roleBanner').innerHTML=bannerHTML(page);
+  const app=document.getElementById('app');
+  if(page==='p1') app.innerHTML=p1HTML();
+  else if(page==='p2') app.innerHTML=p2HTML();
+  else if(page==='p3') app.innerHTML=p3HTML();
+  else if(page==='p4') app.innerHTML=p4HTML();
+  else app.innerHTML=p5HTML();
+  document.querySelector('[data-act="nav-prev"]').disabled=(page==='p1');
+  const view=page+(page==='p3'?':'+S.p3view:page==='p4'?':'+S.p4stage:'');
+  if(view!==lastView)window.scrollTo(0,0);
+  lastView=view;
+}
+
+function ensureSubmittedForDemo(){
+  /* 데모 안전망: P1을 건너뛰면 "다 가능해요"로 간주하고 진행 */
+  if(!S.submitted){
+    kim().allClear=true;kim().blocks=[];
+    S.submitted=true;S.allClear=true;
+    showToast('데모: 입력 없이 진행 — 김토스는 "다 가능해요"로 처리했어요');
+  }
+}
+
+function applyParse(){
+  const parsed=parseNL(S.text,kim());
+  S.rules=parsed.rules;
+  S.questions=parsed.questions;
+  S.unparsed=parsed.unparsed;
+  S.ignored=parsed.ignored;
+  if(parsed.lunch){kim().lunch=parsed.lunch;showToast('점심시간을 '+fmtT(parsed.lunch[0])+' – '+fmtT(parsed.lunch[1])+'로 업데이트했어요');}
+  if(parsed.workStart)kim().work[0]=parsed.workStart;
+  if(parsed.workEnd)kim().work[1]=parsed.workEnd;
+  S.parsedOnce=true;
+  S.interactions++;
+}
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');
+  if(!el)return;
+  const act=el.dataset.act;
+  const page=curPage();
+
+  if(act==='restart'){initState();lastView=null;goto('p1');render();return;}
+  if(act==='nav-prev'||act==='nav-next'){
+    let i=PAGES.indexOf(page)+(act==='nav-next'?1:-1);
+    i=Math.max(0,Math.min(PAGES.length-1,i));
+    const target=PAGES[i];
+    if(act==='nav-next'&&PAGES.indexOf(target)>=1)ensureSubmittedForDemo();
+    if(target==='p2')startP2Sequence();
+    goto(target);return;
+  }
+  if(act==='goto'){
+    if(PAGES.indexOf(el.dataset.p)>=1)ensureSubmittedForDemo();
+    if(el.dataset.p==='p2')startP2Sequence();
+    goto(el.dataset.p);return;
+  }
+
+  /* --- P1 --- */
+  if(act==='chip-window'){S.windowEditor=S.windowEditor===el.dataset.w?null:el.dataset.w;render();return;}
+  if(act==='saveWindow'){
+    const s=+document.getElementById('wsel-s').value,en=+document.getElementById('wsel-e').value;
+    if(s>=en){showToast('시작이 끝보다 늦을 수 없어요');return;}
+    if(el.dataset.w==='work')kim().work=[s,en];else kim().lunch=[s,en];
+    S.windowEditor=null;render();return;
+  }
+  if(act==='parse'){
+    S.text=document.getElementById('nlinput').value;
+    if(!S.text.trim()){showToast('안 되는 시간을 입력하거나 "다 가능해요"를 눌러주세요');return;}
+    applyParse();render();
+    if(S.rules.length===0&&S.questions.length===0&&S.unparsed.length===0)
+      showToast('제약을 찾지 못했어요 — 프리셋으로 직접 추가하거나 "다 가능해요"를 선택하세요');
+    return;
+  }
+  if(act==='allclear'){
+    kim().allClear=true;kim().blocks=[];
+    S.submitted=true;S.allClear=true;
+    startP2Sequence();goto('p2');return;
+  }
+  if(act==='answerQ'){
+    const q=S.questions[+el.dataset.q];
+    if(!q)return;
+    S.rules.push(q.options[+el.dataset.o].rule);
+    S.questions.splice(+el.dataset.q,1);
+    S.interactions++;render();return;
+  }
+  if(act==='delRule'){S.rules.splice(+el.dataset.i,1);render();return;}
+  if(act==='preset-toggle'){S.presetOpen=!S.presetOpen;S.unparsed=[];render();return;}
+  if(act==='preset-type'){S.preset.type=el.dataset.v;render();return;}
+  if(act==='preset-day'){
+    const d=+el.dataset.d,i=S.preset.days.indexOf(d);
+    if(i>=0)S.preset.days.splice(i,1);else S.preset.days.push(d);
+    render();return;
+  }
+  if(act==='preset-span'){S.preset.start=+el.dataset.s;S.preset.end=+el.dataset.e;
+    render();
+    showToast('시간대가 선택됐어요 — "이 조건 추가"를 눌러주세요');return;}
+  if(act==='preset-add'){
+    const ss=document.getElementById('preset-s'),ee=document.getElementById('preset-e');
+    if(ss)S.preset.start=+ss.value; if(ee)S.preset.end=+ee.value;
+    if(!S.preset.days.length){showToast('요일을 선택해주세요');return;}
+    if(S.preset.start>=S.preset.end){showToast('시작이 끝보다 늦을 수 없어요');return;}
+    S.rules.push({type:S.preset.type,days:S.preset.days.slice(),start:S.preset.start,end:S.preset.end,
+      reason:S.preset.type==='busy'?'직접 입력(불가)':'직접 입력(곤란)',allday:false});
+    S.preset.days=[];S.parsedOnce=true;S.interactions++;render();return;
+  }
+  if(act==='submitP1'){
+    kim().blocks=rulesToBlocks(S.rules);
+    kim().allClear=S.rules.length===0;
+    S.submitted=true;
+    startP2Sequence();goto('p2');return;
+  }
+
+  /* --- P3 --- */
+  if(act==='p3view'){S.p3view=el.dataset.v;S.selectedCell=null;render();return;}
+  if(act==='cell'){S.selectedCell={d:+el.dataset.d,h:+el.dataset.h,key:slotKey(+el.dataset.d,+el.dataset.h)};render();return;}
+
+  /* --- P4 --- */
+  if(act==='sendVerify'){S.p4stage='verify';render();return;}
+  if(act==='vote'){
+    S.kimVotes[el.dataset.k]=el.dataset.v;
+    /* 전체 재렌더 없이 해당 카드의 버튼 상태만 갱신 — 화면 깜빡임 방지 */
+    el.closest('.votebtns').querySelectorAll('button').forEach(b=>{b.className=b===el?'on-'+el.dataset.v:'';});
+    return;
+  }
+  if(act==='verifyResult'){
+    /* 미응답 후보는 "가능"으로 간주 (누락 보정 시연) */
+    currentCandidates().forEach(c=>{if(!S.kimVotes[c.key])S.kimVotes[c.key]='ok';});
+    S.p4stage='result';render();return;
+  }
+  if(act==='round2'){S.round=2;render();return;}
+  if(act==='confirm'){S.confirmed={day:+el.dataset.d,hour:+el.dataset.h};goto('p5');return;}
+
+  /* --- P5 --- */
+  if(act==='ack'){S.acked=true;showToast('확인 응답이 기록됐어요 ✓');render();return;}
+  if(act==='objection'){S.objected=true;showToast('주최자에게 즉시 알림을 보냈어요');render();return;}
+});
+
+document.addEventListener('input',e=>{
+  if(e.target.id==='nlinput')S.text=e.target.value;
+});
+
+window.addEventListener('hashchange',()=>{
+  if(curPage()==='p2'&&S.submitted)startP2Sequence();
+  render();
+});
+
+initState();
+if(!location.hash)location.hash='p1';
+render();
+</script>
+</body>
+</html>
